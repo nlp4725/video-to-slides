@@ -38,6 +38,14 @@ Supported formats: `.mp4`, `.mov`, `.avi`, `.mkv`
 The output PDF will be saved in the same folder with the same name as the video.
 If a PDF already exists for a video, it will be skipped automatically.
 
+## Why SSIM over histogram comparison
+
+An earlier version used brightness histogram comparison to detect slide changes. However, testing on real lecture videos revealed a fundamental limitation: most slides share a similar brightness distribution — white background with black text — so their histograms look nearly identical even when the content is completely different.
+
+SSIM (Structural Similarity Index) was chosen instead because it compares the **structure** of two images — specifically, the spatial arrangement of light and dark pixels. When slide content changes (different words, equations, or layout), the pixel positions change, and SSIM detects this even when the overall brightness distribution stays the same.
+
+In short: histogram asks *"how many dark pixels?"*, SSIM asks *"where are the dark pixels?"*
+
 ## Tuning
 
 Two parameters in `detect_scenes()` control the output quality:
